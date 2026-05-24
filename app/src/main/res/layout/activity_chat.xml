@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/chatRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/home_background"
+    tools:context=".ChatActivity">
+
+    <LinearLayout
+        android:id="@+id/chatTopBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="18dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="18dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnChatBack"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/action_back"
+            android:padding="7dp"
+            android:src="@drawable/ic_home_back"
+            android:tint="@color/home_icon_primary" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="对话中"
+            android:textColor="@color/home_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnChatMore"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/action_menu"
+            android:padding="7dp"
+            android:src="@drawable/ic_home_grid"
+            android:tint="@color/home_icon_primary" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvMessages"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/tvGeneratingStatus"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/chatTopBar"
+        tools:listitem="@layout/item_chat_message" />
+
+    <TextView
+        android:id="@+id/tvGeneratingStatus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:text="文心正在生成中，点击右侧按钮可停止"
+        android:textColor="@color/home_text_hint"
+        android:textSize="12sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/bottomToolsScroll"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <HorizontalScrollView
+        android:id="@+id/bottomToolsScroll"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="14dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@+id/chatInputBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:id="@+id/chatBottomTools"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/toolWrite"
+                style="@style/HomeBottomChip"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="@string/tool_write"
+                app:drawableStartCompat="@drawable/ic_tool_edit" />
+
+            <TextView
+                android:id="@+id/toolMagic"
+                style="@style/HomeBottomChip"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="@string/tool_magic"
+                app:drawableStartCompat="@drawable/ic_tool_magic" />
+
+            <TextView
+                android:id="@+id/toolTeacher"
+                style="@style/HomeBottomChip"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="@string/tool_teacher"
+                app:drawableStartCompat="@drawable/ic_tool_book" />
+
+            <TextView
+                android:id="@+id/toolTranslate"
+                style="@style/HomeBottomChip"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="@string/tool_translate"
+                app:drawableStartCompat="@drawable/ic_tool_translate" />
+
+            <TextView
+                android:id="@+id/toolSummary"
+                style="@style/HomeBottomChip"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="总结"
+                app:drawableStartCompat="@drawable/ic_tool_edit" />
+
+            <TextView
+                android:id="@+id/toolCode"
+                style="@style/HomeBottomChip"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="写代码"
+                app:drawableStartCompat="@drawable/ic_tool_magic" />
+
+            <TextView
+                android:id="@+id/toolEmail"
+                style="@style/HomeBottomChip"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="写邮件"
+                app:drawableStartCompat="@drawable/ic_tool_edit" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/chatInputBar"
+        android:layout_width="0dp"
+        android:layout_height="72dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_input_container"
+        android:elevation="8dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnChatAdd"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/action_more"
+            android:padding="3dp"
+            android:src="@drawable/ic_input_add"
+            android:tint="@color/home_icon_primary"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <EditText
+            android:id="@+id/etChatInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="@android:color/transparent"
+            android:hint="继续追问或补充细节"
+            android:imeOptions="actionSend"
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLines="3"
+            android:minLines="1"
+            android:padding="0dp"
+            android:textColor="@color/home_text_primary"
+            android:textColorHint="@color/home_text_hint"
+            android:textSize="17sp"
+            app:layout_constraintBottom_toBottomOf="@id/btnChatAdd"
+            app:layout_constraintEnd_toStartOf="@id/btnChatSend"
+            app:layout_constraintStart_toEndOf="@id/btnChatAdd"
+            app:layout_constraintTop_toTopOf="@id/btnChatAdd" />
+
+        <ImageButton
+            android:id="@+id/btnChatSend"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/action_send"
+            android:padding="3dp"
+            android:src="@drawable/ic_input_send"
+            android:tint="@color/home_icon_primary"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

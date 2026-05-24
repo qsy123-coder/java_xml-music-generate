@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false" android:orientation="horizontal">
+<LinearLayout android:id="@+id/toolWriteOffice" android:layout_width="0dp" android:layout_height="72dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:background="@drawable/bg_tool_item" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="14dp" android:paddingEnd="14dp">
+<ImageView android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_icon_blue_soft" android:padding="8dp" android:src="@drawable/ic_tool_edit" android:contentDescription="放心写"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="放心写" android:textColor="@color/home_text_primary" android:textSize="16sp" android:textStyle="bold"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="可信写作神器" android:textColor="@color/home_text_hint" android:textSize="12sp"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:id="@+id/toolPpt" android:layout_width="0dp" android:layout_height="72dp" android:layout_marginStart="8dp" android:layout_weight="1" android:background="@drawable/bg_tool_item" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="14dp" android:paddingEnd="14dp">
+<ImageView android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_icon_green_soft" android:padding="8dp" android:src="@drawable/ic_tool_ppt" android:contentDescription="AI PPT"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AI PPT" android:textColor="@color/home_text_primary" android:textSize="16sp" android:textStyle="bold"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="表达精准呈现" android:textColor="@color/home_text_hint" android:textSize="12sp"/>
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:baselineAligned="false" android:orientation="horizontal">
+<LinearLayout android:id="@+id/toolTranslateOffice" android:layout_width="0dp" android:layout_height="72dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:background="@drawable/bg_tool_item" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="14dp" android:paddingEnd="14dp">
+<ImageView android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_icon_purple_soft" android:padding="8dp" android:src="@drawable/ic_tool_translate" android:contentDescription="翻译"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="翻译" android:textColor="@color/home_text_primary" android:textSize="16sp" android:textStyle="bold"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="多语言随心译" android:textColor="@color/home_text_hint" android:textSize="12sp"/>
+</LinearLayout>
+</LinearLayout>
+<View android:layout_width="0dp" android:layout_height="72dp" android:layout_marginStart="8dp" android:layout_weight="1"/>
+</LinearLayout>
+</LinearLayout>

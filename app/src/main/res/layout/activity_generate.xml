@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_generate_page" android:clipToPadding="false" android:overScrollMode="never" android:scrollbars="none">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="28dp" android:paddingTop="36dp" android:paddingEnd="28dp" android:paddingBottom="48dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:orientation="horizontal">
+<ImageButton android:id="@+id/btnGenerateBack" android:layout_width="40dp" android:layout_height="40dp" android:background="@android:color/transparent" android:contentDescription="@string/action_back" android:padding="8dp" android:src="@drawable/ic_home_back" android:tint="#FFFFFF"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:text="AI音乐生成" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold"/>
+<TextView android:id="@+id/btnHistorySongs" android:layout_width="wrap_content" android:layout_height="36dp" android:background="@drawable/bg_generate_chip" android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="历史" android:textColor="#FFFFFF" android:textSize="13sp" android:clickable="true" android:focusable="true"/>
+</LinearLayout>
+<FrameLayout android:layout_width="match_parent" android:layout_height="250dp" android:layout_marginTop="8dp">
+<TextView android:layout_width="match_parent" android:layout_height="160dp" android:layout_gravity="center" android:alpha="0.35" android:gravity="center" android:text="♪       ♫\n\n      ♬        ♪" android:textColor="#8B3DFF" android:textSize="34sp"/>
+<FrameLayout android:layout_width="172dp" android:layout_height="172dp" android:layout_gravity="center" android:background="@drawable/bg_generate_music_orb">
+<ImageView android:layout_width="72dp" android:layout_height="72dp" android:layout_gravity="center" android:src="@drawable/ic_music_note" android:contentDescription="AI音乐"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center|end" android:layout_marginEnd="38dp" android:layout_marginTop="22dp" android:text="AI" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold"/>
+</FrameLayout>
+</FrameLayout>
+<FrameLayout android:layout_width="match_parent" android:layout_height="220dp" android:layout_marginTop="10dp" android:background="@drawable/bg_generate_input">
+<EditText android:id="@+id/etMusicDescription" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent" android:gravity="top" android:hint="描述你的歌曲，例如：七天爱情故事，周杰伦风格" android:inputType="textMultiLine|textCapSentences" android:maxLength="200" android:paddingStart="16dp" android:paddingTop="16dp" android:paddingEnd="16dp" android:paddingBottom="32dp" android:textColor="#FFFFFF" android:textColorHint="#8F879B" android:textSize="15sp"/>
+<TextView android:id="@+id/tvMusicCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_marginEnd="14dp" android:layout_marginBottom="12dp" android:text="0/200" android:textColor="#8F879B" android:textSize="12sp"/>
+</FrameLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="选择风格" android:textColor="#FFFFFF" android:textSize="16sp"/>
+<HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:overScrollMode="never" android:scrollbars="none">
+<LinearLayout android:id="@+id/styleContainer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+<TextView android:id="@+id/chipPop" style="@style/GenerateStyleChip" android:background="@drawable/bg_generate_chip_selected" android:text="♪ 流行"/>
+<TextView android:id="@+id/chipRnB" style="@style/GenerateStyleChip" android:layout_marginStart="8dp" android:text="♡ R&amp;B"/>
+<TextView android:id="@+id/chipAncient" style="@style/GenerateStyleChip" android:layout_marginStart="8dp" android:text="❖ 古风"/>
+<TextView android:id="@+id/chipRap" style="@style/GenerateStyleChip" android:layout_marginStart="8dp" android:text="🎤 说唱"/>
+<TextView android:id="@+id/chipElectronic" style="@style/GenerateStyleChip" android:layout_marginStart="8dp" android:text="⌁ 电子"/>
+<TextView android:id="@+id/chipFolk" style="@style/GenerateStyleChip" android:layout_marginStart="8dp" android:text="♬ 民谣"/>
+</LinearLayout>
+</HorizontalScrollView>
+<TextView android:id="@+id/btnStartGenerate" android:layout_width="match_parent" android:layout_height="68dp" android:layout_marginTop="42dp" android:background="@drawable/bg_generate_button" android:gravity="center" android:text="✧  开始生成" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" android:clickable="true" android:focusable="true"/>
+<LinearLayout android:id="@+id/generateLoading" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:gravity="center" android:orientation="horizontal" android:visibility="gone">
+<ProgressBar android:layout_width="28dp" android:layout_height="28dp" android:indeterminateTint="#D04BFF"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="正在创作中..." android:textColor="#DCCBFF" android:textSize="15sp"/>
+</LinearLayout>
+<TextView android:id="@+id/tvGenerateResult" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:background="@drawable/bg_generate_input" android:lineSpacingExtra="4dp" android:padding="16dp" android:textColor="#FFFFFF" android:textSize="14sp" android:visibility="gone"/>
+</LinearLayout>
+</ScrollView>

@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/home_background"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="18dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="18dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/action_back"
+            android:padding="7dp"
+            android:src="@drawable/ic_home_back"
+            android:tint="@color/home_icon_primary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/home_title"
+                android:textColor="@color/home_text_primary"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="2dp"
+                android:src="@drawable/ic_home_chevron_down"
+                android:tint="@color/home_icon_secondary" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnMute"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="2dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/action_mute"
+            android:padding="7dp"
+            android:src="@drawable/ic_home_mute"
+            android:tint="@color/home_icon_primary" />
+
+        <ImageButton
+            android:id="@+id/btnMenu"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/action_menu"
+            android:padding="7dp"
+            android:src="@drawable/ic_home_grid"
+            android:tint="@color/home_icon_primary" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/contentArea"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="214dp"
+        android:layout_marginEnd="28dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@+id/bottomToolsScroll"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar">
+
+        <TextView
+            android:id="@+id/tvGreeting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/home_greeting"
+            android:textColor="@color/home_text_primary"
+            android:textSize="33sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="13dp"
+            android:lineSpacingExtra="4dp"
+            android:text="@string/home_subtitle"
+            android:textColor="@color/home_text_primary"
+            android:textSize="17sp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/topicJob"
+                        style="@style/HomeTopicChip"
+                        android:layout_width="280dp"
+                        android:background="@drawable/bg_topic_chip_yellow"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:text="普通人会被AI淘汰吗？  →" />
+
+                    <TextView
+                        android:id="@+id/topicSecurity"
+                        style="@style/HomeTopicChip"
+                        android:layout_width="280dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_topic_chip_pink"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:text="验证码泄露会有风险吗？  →" />
+
+                    <TextView
+                        android:id="@+id/topicCoffee"
+                        style="@style/HomeTopicChip"
+                        android:layout_width="280dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_topic_chip_blue"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:text="空腹能喝咖啡吗？  →" />
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="10dp"
+                    android:layout_height="1dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/topicPillow"
+                        style="@style/HomeTopicChip"
+                        android:layout_width="280dp"
+                        android:background="@drawable/bg_topic_chip_lavender"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:text="枕头多久需要清洗？  →" />
+
+                    <TextView
+                        android:id="@+id/topicWater"
+                        style="@style/HomeTopicChip"
+                        android:layout_width="280dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_topic_chip_blue_light"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:text="一天喝多少水合适  →" />
+
+                    <TextView
+                        android:id="@+id/topicSleep"
+                        style="@style/HomeTopicChip"
+                        android:layout_width="280dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_topic_chip_purple"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:text="熬夜真的会变笨吗？  →" />
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="10dp"
+                    android:layout_height="1dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/topicExercise"
+                        style="@style/HomeTopicChip"
+                        android:layout_width="280dp"
+                        android:background="@drawable/bg_topic_chip_yellow"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:text="每天运动多久最合适？  →" />
+
+                    <TextView
+                        android:id="@+id/topicReading"
+                        style="@style/HomeTopicChip"
+                        android:layout_width="280dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_topic_chip_pink"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:text="如何培养阅读习惯？  →" />
+
+                    <TextView
+                        android:id="@+id/topicStress"
+                        style="@style/HomeTopicChip"
+                        android:layout_width="280dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_topic_chip_blue"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:text="怎样缓解工作压力？  →" />
+                </LinearLayout>
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <HorizontalScrollView
+        android:id="@+id/bottomToolsScroll"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="14dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@+id/inputContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:id="@+id/bottomTools"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/toolWrite"
+                style="@style/HomeBottomChip"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="@string/tool_write"
+                app:drawableStartCompat="@drawable/ic_tool_edit" />
+
+            <TextView
+                android:id="@+id/toolMagic"
+                style="@style/HomeBottomChip"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="@string/tool_magic"
+                app:drawableStartCompat="@drawable/ic_tool_magic" />
+
+            <TextView
+                android:id="@+id/toolTeacher"
+                style="@style/HomeBottomChip"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="@string/tool_teacher"
+                app:drawableStartCompat="@drawable/ic_tool_book" />
+
+            <TextView
+                android:id="@+id/toolTranslate"
+                style="@style/HomeBottomChip"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="@string/tool_translate"
+                app:drawableStartCompat="@drawable/ic_tool_translate" />
+
+            <TextView
+                android:id="@+id/toolSummary"
+                style="@style/HomeBottomChip"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="总结"
+                app:drawableStartCompat="@drawable/ic_tool_edit" />
+
+            <TextView
+                android:id="@+id/toolCode"
+                style="@style/HomeBottomChip"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="写代码"
+                app:drawableStartCompat="@drawable/ic_tool_magic" />
+
+            <TextView
+                android:id="@+id/toolEmail"
+                style="@style/HomeBottomChip"
+                android:clickable="true"
+                android:focusable="true"
+                android:drawablePadding="5dp"
+                android:text="写邮件"
+                app:drawableStartCompat="@drawable/ic_tool_edit" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/inputContainer"
+        android:layout_width="0dp"
+        android:layout_height="72dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_input_container"
+        android:elevation="8dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnVoice"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/action_voice"
+            android:padding="3dp"
+            android:src="@drawable/ic_input_voice"
+            android:tint="@color/home_icon_primary"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <EditText
+            android:id="@+id/etMessage"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="@android:color/transparent"
+            android:hint="@string/home_input_hint"
+            android:imeOptions="actionSend"
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLines="3"
+            android:minLines="1"
+            android:padding="0dp"
+            android:textColor="@color/home_text_primary"
+            android:textColorHint="@color/home_text_hint"
+            android:textSize="17sp"
+            app:layout_constraintBottom_toBottomOf="@id/btnVoice"
+            app:layout_constraintEnd_toStartOf="@id/btnCamera"
+            app:layout_constraintStart_toEndOf="@id/btnVoice"
+            app:layout_constraintTop_toTopOf="@id/btnVoice" />
+
+        <ImageButton
+            android:id="@+id/btnCamera"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/action_camera"
+            android:padding="3dp"
+            android:src="@drawable/ic_input_camera"
+            android:tint="@color/home_icon_primary"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnSend"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@+id/btnSend"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/action_send"
+            android:padding="3dp"
+            android:src="@drawable/ic_input_send"
+            android:tint="@color/home_icon_primary"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnAdd"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@+id/btnAdd"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/action_more"
+            android:padding="3dp"
+            android:src="@drawable/ic_input_add"
+            android:tint="@color/home_icon_primary"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

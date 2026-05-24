@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="home_background">#FFFFFFFF</color>
+    <color name="home_text_primary">#111111</color>
+    <color name="home_text_hint">#7A7A7A</color>
+    <color name="home_icon_primary">#151515</color>
+    <color name="home_icon_secondary">#9B9B9B</color>
+    <color name="chip_border">#ECECEC</color>
+    <color name="chip_fill_yellow">#FFF5E2</color>
+    <color name="chip_fill_pink">#FFEDEE</color>
+    <color name="chip_fill_blue">#EFF5FF</color>
+    <color name="chip_fill_lavender">#F3F0FF</color>
+    <color name="chip_fill_blue_light">#F0F4FF</color>
+    <color name="chip_fill_purple">#F5EEFF</color>
+    <color name="tool_chip_fill">#FFFFFF</color>
+    <color name="input_fill">#FFFFFF</color>
+    <color name="input_stroke">#F0F0F0</color>
+</resources>

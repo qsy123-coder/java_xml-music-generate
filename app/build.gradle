@@ -1,0 +1,74 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+
+android {
+    namespace 'com.example.wenxin'
+    compileSdk {
+        version = release(36) {
+            minorApiLevel = 1
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.example.wenxin"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        buildConfigField "String", "LLM_BASE_URL", "\"${localProps.getProperty('llm.baseUrl', '')}\""
+        buildConfigField "String", "LLM_API_KEY", "\"${localProps.getProperty('llm.apiKey', '')}\""
+        buildConfigField "String", "MUSIC_BASE_URL", "\"${localProps.getProperty('music.baseUrl', '')}\""
+        buildConfigField "String", "MUSIC_API_KEY", "\"${localProps.getProperty('music.apiKey', '')}\""
+        buildConfigField "boolean", "USE_MOCK_MUSIC_GENERATION", "${localProps.getProperty('music.useMock', 'true')}"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation libs.activity.ktx
+    implementation libs.appcompat
+    implementation libs.constraintlayout
+    implementation libs.recyclerview
+    implementation libs.room.runtime
+    annotationProcessor libs.room.compiler
+    implementation libs.retrofit
+    implementation libs.retrofit.gson
+    implementation libs.okhttp.logging
+    implementation libs.gson
+    implementation libs.material
+    implementation libs.media3.exoplayer
+    implementation libs.media3.ui
+    implementation libs.media3.common
+    implementation libs.media3.session
+    implementation platform(libs.firebase.bom)
+    implementation libs.firebase.auth
+    implementation libs.firebase.firestore
+    implementation libs.firebase.storage
+    testImplementation libs.junit
+    androidTestImplementation libs.espresso.core
+    androidTestImplementation libs.ext.junit
+}

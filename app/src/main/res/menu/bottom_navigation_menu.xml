@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_conversations"
+        android:icon="@drawable/ic_nav_chat"
+        android:title="对话" />
+    <item
+        android:id="@+id/nav_tools"
+        android:icon="@drawable/ic_nav_tools"
+        android:title="工具" />
+    <item
+        android:id="@+id/nav_generate"
+        android:icon="@drawable/ic_nav_generate"
+        android:title="生成" />
+    <item
+        android:id="@+id/nav_discover"
+        android:icon="@drawable/ic_nav_discover"
+        android:title="发现" />
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/ic_nav_profile"
+        android:title="我的" />
+</menu>

@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_music_player_page"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <ImageButton
+        android:id="@+id/btnMusicPlayerBack"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="34dp"
+        android:layout_marginTop="38dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/action_back"
+        android:padding="10dp"
+        android:src="@drawable/ic_home_chevron_down"
+        android:tint="#F5F3FF"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@+id/btnMusicMenu"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="38dp"
+        android:layout_marginEnd="34dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/action_more"
+        android:padding="9dp"
+        android:src="@drawable/ic_music_more"
+        android:tint="#F5F3FF"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <FrameLayout
+        android:id="@+id/playerCoverContainer"
+        android:layout_width="286dp"
+        android:layout_height="264dp"
+        android:layout_marginTop="14dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnMusicPlayerBack">
+
+        <View
+            android:id="@+id/coverDisc"
+            android:layout_width="204dp"
+            android:layout_height="204dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="0dp"
+            android:background="@drawable/bg_player_disc" />
+
+        <View
+            android:layout_width="214dp"
+            android:layout_height="214dp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="14dp"
+            android:alpha="0.52"
+            android:background="@drawable/bg_player_cover_shadow" />
+
+        <ImageView
+            android:id="@+id/ivPlayerCover"
+            android:layout_width="226dp"
+            android:layout_height="226dp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/bg_player_cover"
+            android:clipToOutline="true"
+            android:contentDescription="歌曲封面"
+            android:elevation="8dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_music_note" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/titleBlock"
+        android:layout_width="0dp"
+        android:layout_height="86dp"
+        android:layout_marginStart="34dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="34dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/playerCoverContainer">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="74dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvPlayerTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start"
+                android:maxLines="1"
+                android:textColor="#FFFFFF"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPlayerSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="start"
+                android:maxLines="1"
+                android:textColor="#96A0C4"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnFavoriteTop"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_gravity="end|center_vertical"
+            android:gravity="center"
+            android:text="♡"
+            android:textColor="#FF64BE"
+            android:textSize="38sp" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvPlayerStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="1dp"
+        android:alpha="0"
+        app:layout_constraintStart_toStartOf="@id/titleBlock"
+        app:layout_constraintTop_toBottomOf="@id/titleBlock" />
+
+    <FrameLayout
+        android:id="@+id/lyricsCard"
+        android:layout_width="0dp"
+        android:layout_height="152dp"
+        android:layout_marginStart="48dp"
+        android:layout_marginEnd="48dp"
+        android:background="@android:color/transparent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvPlayerStatus">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="76dp"
+            android:layout_gravity="center"
+            android:alpha="0.26"
+            android:background="@drawable/bg_player_waveform_glow" />
+
+        <com.example.wenxin.LyricsView
+            android:id="@+id/lyricsView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp" />
+    </FrameLayout>
+
+    <SeekBar
+        android:id="@+id/seekPlayer"
+        android:layout_width="0dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="40dp"
+        android:progressDrawable="@drawable/bg_player_seek_track"
+        android:splitTrack="false"
+        android:thumb="@drawable/bg_player_seek_thumb"
+        android:thumbOffset="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/lyricsCard" />
+
+    <TextView
+        android:id="@+id/tvCurrentTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="0dp"
+        android:text="00:00"
+        android:textColor="#8994B9"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/seekPlayer" />
+
+    <TextView
+        android:id="@+id/tvDuration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="0dp"
+        android:layout_marginEnd="40dp"
+        android:text="00:00"
+        android:textColor="#8994B9"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/seekPlayer" />
+
+    <LinearLayout
+        android:id="@+id/playerControlRow"
+        android:layout_width="0dp"
+        android:layout_height="76dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginBottom="10dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@id/playerBottomActionBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/btnRepeat"
+            style="@style/PlayerSmallControl"
+            android:text="↻" />
+
+        <TextView
+            android:id="@+id/btnPrevSong"
+            style="@style/PlayerSmallControl"
+            android:text="‹" />
+
+        <TextView
+            android:id="@+id/btnPlayerToggle"
+            style="@style/PlayerMainActionIcon"
+            android:text="▶" />
+
+        <TextView
+            android:id="@+id/btnNextSong"
+            style="@style/PlayerSmallControl"
+            android:text="›" />
+
+        <TextView
+            android:id="@+id/btnPlaylist"
+            style="@style/PlayerSmallControl"
+            android:text="≡" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/playerBottomActionBar"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_player_action_bar"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/btnDownload"
+            style="@style/PlayerBottomAction"
+            android:text="↓ 下载" />
+
+        <TextView
+            android:id="@+id/btnShare"
+            style="@style/PlayerBottomAction"
+            android:text="⤴ 分享" />
+
+        <TextView
+            android:id="@+id/btnFavoriteBottom"
+            style="@style/PlayerBottomAction"
+            android:text="♡ 收藏" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
